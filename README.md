@@ -13,6 +13,10 @@ End-to-end enterprise IT infrastructure home lab built on **VMware Workstation**
 | **`QC-HL-L001`** | Enterprise Client & WFH VPN Workstation (`Windows 11 x64`) | `AD-Lab` / External `NAT` + VPN | LAN: `172.16.10.50/24` \| VPN: `172.16.50.10/32` |
 | **`IFDNacion`** | Debian-Based Linux Endpoint (`Ubuntu 24.04 LTS`) | `AD-Lab` (`172.16.10.0/24`) | `172.16.10.51/24` (DHCP) |
 | **`centos-srv01`** | RHEL-Based Server & DMZ Endpoint (`CentOS Stream 10`) | `AD-Lab` / `DMZ-Lab` (`172.16.20.0/24`) | LAN: `172.16.10.52/24` \| DMZ: `172.16.20.50/24` |
+| **`Sophos-Lab`** | Next-Generation Firewall (`Sophos SFOS v22.0.2`) | `Cloud0` / VMware NAT (`192.168.92.0/24`) | LAN (`Port1`): `192.168.92.144/24` \| WAN (`Port2`): `192.168.92.145/24` |
+| **`FortiGate-Lab`** | Next-Generation Firewall (`FortiOS v7.4.13`) | `Cloud0` / VMware NAT (`192.168.92.0/24`) | Management (`port1`): `192.168.92.143/24` (DHCP / Static) |
+| **`MikroTik-CHR`** | Enterprise Edge Router (`RouterOS v7.24.7`) | EVE-NG Internal Transit / Multi-WAN | `ether1` (WAN) \| `ether2`–`ether4` (LAN / VLAN Trunks) |
+
 
 ---
 
@@ -30,3 +34,4 @@ End-to-end enterprise IT infrastructure home lab built on **VMware Workstation**
 * [10 - Active Directory Metadata Cleanup, Cross-VLAN DNS & PowerShell User Lifecycle](docs/10-AD-Metadata-Cleanup-PowerShell-Lifecycle.md)
 * **[Phase 11: EVE-NG Enterprise Multi-WAN, High-Availability pfSense & Multi-Tier VLAN Lab](docs/11-EVE-NG-MultiWAN-HA-pfSense-Topology.md)** – Provisioned custom `pfSense` and `MikroTik CHR` QEMU templates in EVE-NG, architected a multi-tier enterprise topology with triple-ISP 802.1Q WAN VLAN trunking (`VLAN 101`, `102`, `103`), dual CARP HA firewalls, managed/unmanaged switching (`Core-CBS350`, `HPE-Switch`, `TPLink-Unmanaged`), and Sangfor HCI Active Directory hosting.
 * **[Phase 12: pfSense+ Multi-WAN, 802.1Q VLAN & HA Interface Configuration](docs/12-pfSense-MultiWAN-VLAN-Configuration.md)** — Rebased standalone `pfSense+` QEMU disk image, configured 13 802.1Q VLAN sub-interfaces across WAN (`101–103`), internal departments (`101–108`), `pfsync` (`VLAN 99`), and DMZ (`VLAN 100`), and validated triple-ISP gateway routing.
+* **[13 - Sophos Firewall (SFOS v22.0.2) Deployment & Licensing](docs/13-Sophos-Firewall-SFOS-Deployment.md)** - Provisioned Sophos XG QEMU disk (`virtioa.qcow2`), configured LAN/WAN interfaces and outbound NAT routing, and activated Home Edition NGFW security modules.
